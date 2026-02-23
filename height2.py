@@ -6,7 +6,7 @@ import numpy as np
 CALIB_FILE = "camera_calib_results.npz"
 IMAGE_FILE = "image.jpg"
 
-# camera height from ground in cm (measure from lens center to floor)
+# camera height from ground in cm 
 CAMERA_HEIGHT_CM = 132.0
 
 # =========================================
@@ -77,8 +77,7 @@ head_ray = to_world_ray_from_opencv_ray(head_ray_cv)
 # Camera position in world coordinates (ground plane is Y=0)
 cam_pos = np.array([0.0, CAMERA_HEIGHT_CM, 0.0], dtype=np.float64)
 
-# Intersect foot ray with ground plane Y=0:
-# cam_pos.y + s * ray.y = 0  => s = -cam_pos.y / ray.y
+
 if abs(foot_ray[1]) < 1e-9:
     raise RuntimeError("Foot ray is parallel to ground plane (bad click or camera geometry).")
 
@@ -114,7 +113,7 @@ print("\n=========== RESULT ===========")
 print(f"Estimated Height: {height_cm:.2f} cm")
 print("================================")
 
-# Optional: print debug
+
 print("\n[DEBUG]")
 print("Foot world:", foot_world)
 print("Head world:", head_world)

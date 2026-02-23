@@ -3,8 +3,7 @@ import numpy as np
 
 IMAGE_FILE = "image.jpg"
 
-# Enter known height of reference object (in cm)
-REFERENCE_HEIGHT_CM = 185  # Example: door = 200 cm
+REFERENCE_HEIGHT_CM = 185  
 
 clicked = []
 
